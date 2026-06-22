@@ -1,0 +1,21 @@
+name: Environment Approval Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    # This triggers the environment approval
+    environment:
+      name: dev
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy
+        run: |
+          echo "Deployment started..."
+          echo "This job only runs after environment approval."
